@@ -59,6 +59,7 @@ function renderGuardrails(MC, R, v, pending = false){
 function renderRiskGuardrails(MC, R, v, pending = false){
   const testSpend = mcTestSpend(R), active = !!R.san.riskGuardEnabled, G = MC && MC.riskGuardrail;
   $("riskSuccessLabel").textContent = `Chance ${fmt.format(testSpend)}/mo lasts ${v.retireYears} yrs`;
+  $("riskAvgLabel").textContent = `Average spending at ${R.san.mcSuccessTarget}% target`;
   $("riskDesc").textContent = active
     ? `Re-solving yearly from the actual pot over the years left, targeting the ${R.san.mcSuccessTarget}%-success spend (re-solve haircut ×${G ? G.haircut.toFixed(2) : "…"} at the full horizon, fading as years pass): raises go fully to the re-solved level, cuts close ${R.san.riskCutStep}% of the gap per year, changes under ${R.san.riskMinChange}% are ignored — on the same 1,000 simulated paths. Median pot left starting at the tested spend: ${G ? fmt.format(G.medianEndToday) + " in today's $" : "…"}.`
     : "Enable “Risk-based guardrails” in Your plan: each retirement anniversary, sustainable spending is re-solved from the pot you actually have over the years left, on the same 1,000 paths. Raises go fully to the re-solved level; cuts close only part of the gap each year.";
@@ -74,7 +75,7 @@ function renderRiskGuardrails(MC, R, v, pending = false){
   $("riskSuccess").textContent = Math.round((hasDesired ? G.successDesired : G.success) * 100) + "%";
   $("riskSuccessNote").textContent = `vs. ${basePct}% without guardrails, of ${MC.trials.toLocaleString()} paths`;
   $("riskAvgSpend").textContent = fmt.format(G.avgSpendToday);
-  $("riskAvgNote").textContent = `per month starting from ${fmt.format(testSpend)}/mo, after adjustments in ${Math.round(G.adjYearShare * 100)}% of years (cuts ${Math.round(G.cutYearShare * 100)}%, raises ${Math.round(G.raiseYearShare * 100)}%)`;
+  $("riskAvgNote").textContent = `vs. ${fmt.format(MC.spendAtTarget)}/mo level at the same ${MC.successTarget}% target without guardrails · starting from ${fmt.format(testSpend)}/mo, adjustments in ${Math.round(G.adjYearShare * 100)}% of years (cuts ${Math.round(G.cutYearShare * 100)}%, raises ${Math.round(G.raiseYearShare * 100)}%)`;
   $("riskMinSpend").textContent = fmt.format(G.minSpendMedian);
   $("riskMinNote").textContent = `median across paths of each path's lowest month · 10th-pct paths dip to ${fmt.format(G.minSpendP10)}/mo (starting from ${fmt.format(testSpend)}/mo)`;
 }
